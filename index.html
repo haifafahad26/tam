@@ -7,25 +7,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light;--navy:#12181d;--teal:#b08a4f;--ink:#1a2130;--soft:#545b66;--line:#cfc7b8}
+:root{color-scheme:light;--navy:#14212d;--teal:#b98a35;--ink:#1a2130;--soft:#545b66;--line:#cfc7b8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-header{position:relative;overflow:hidden;background:linear-gradient(#12181d,#1c2740);color:#fff;border-bottom:5px solid var(--teal);padding:20px max(16px,calc(50vw - 504px))}
-h1{margin:0;font-size:32px;line-height:1.25}
+header{position:relative;overflow:hidden;background:linear-gradient(#14212d,#163049);color:#fff;border-bottom:5px solid var(--teal);padding:20px max(16px,calc(50vw - 504px))}
+h1{margin:0;font-size:clamp(22px,7.2vw,32px);line-height:1.25}
 header p{margin:4px 0 0;color:#dcbc85}
 header>*{position:relative}
 blockquote{margin:10px 0 0;padding:10px 0 0;border-top:1px solid #b8935a80;max-width:620px}
 header blockquote p{margin:0;color:#fff;font-size:18px;line-height:1.7;text-wrap:balance}blockquote footer{margin-top:4px;color:#dcbc85;font-weight:500}header svg{position:absolute;inset:0 auto 0 0;height:100%;width:auto;opacity:.5;-webkit-mask-image:linear-gradient(to left,transparent,#000 45%);mask-image:linear-gradient(to left,transparent,#000 45%)}
 main{max-width:1000px;margin:auto;padding:18px 16px 28px;display:grid;gap:16px 40px}
-#img{display:block;width:100%;aspect-ratio:1;border:1px solid var(--line);-webkit-touch-callout:default}
+#img{display:block;width:100%;aspect-ratio:3/2;border:1px solid var(--line);-webkit-touch-callout:default}
 label{display:block;margin:0 0 4px;font-weight:500}small{font-size:14px;color:var(--soft);font-weight:400}
 textarea,input[type=text]{width:100%;font-size:16px;border:1px solid #8b8578;border-radius:6px;background:#fff;padding:10px 12px;margin-bottom:12px}
 ::placeholder{color:#66788a;opacity:1}
 textarea{display:block;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.two input{margin:0}
-.sw{border:0;padding:0;margin:10px 0 0;display:flex;justify-content:center;gap:6px}
+.sw{border:0;padding:0;margin:10px 0 0;display:flex;justify-content:center;align-items:center;gap:6px}.sw b{font-weight:500;margin-inline-end:6px}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sw label{position:relative;margin:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.sw input{position:absolute;opacity:0}
 .sw span{width:28px;height:28px;border-radius:50%;border:1px solid #8b8578}
@@ -36,7 +36,7 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--navy);text-wrap:ba
 .go{width:100%;background:var(--navy);color:#fff;font-weight:700;font-size:18px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .acts a{display:grid;place-items:center;color:var(--navy);text-decoration:none;font-weight:500}
-.more{margin:0}.more button{min-height:44px;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer}
+.tip{margin:10px 0 0;font-size:14px;color:var(--soft)}.more{margin:0}.more button{min-height:44px;border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer}
 [hidden]{display:none!important}
 #msg{margin:8px 0 0;color:#7d5a22;font-weight:500}#msg:empty{display:none}
 @media(max-width:759px){header svg{display:none}}
@@ -52,16 +52,16 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--navy);text-wrap:ba
   <textarea id="gain" maxlength="140" rows="2" placeholder="مثال: أن أسأل قبل أن أحكم"></textarea>
   <label for="bye">كلمة لزملائك <small>(اختياري)</small></label>
   <input type="text" id="bye" maxlength="70" placeholder="مثال: نلتقي على خير">
-  <div class="two"><div><label for="name">الاسم</label>
+  <div class="two"><div><label for="name">الاسم <small>(اختياري)</small></label>
   <input type="text" id="name" maxlength="40" autocomplete="name"></div>
-  <div><label for="role">الصفة</label>
+  <div><label for="role">الصفة <small>(اختياري)</small></label>
   <input type="text" id="role" maxlength="45" placeholder="مثال: قائد مدرسة"></div></div>
 </section>
 <section class="pic"><img id="img" alt="بطاقتك">
-  <fieldset class="sw"><legend>لون البطاقة</legend>
-    <label><input type="radio" name="c" value="0" aria-label="داكن" checked><span style="background:linear-gradient(#12181d,#1c2740)"></span></label>
+  <fieldset class="sw"><legend>اختر لون البطاقة</legend><b aria-hidden="true">اختر اللون</b>
+    <label><input type="radio" name="c" value="0" aria-label="داكن" checked><span style="background:#14212d"></span></label>
     <label><input type="radio" name="c" value="1" aria-label="فاتح"><span style="background:#fafaf8"></span></label>
-    <label><input type="radio" name="c" value="2" aria-label="ذهبي"><span style="background:#b8935a"></span></label>
+    <label><input type="radio" name="c" value="2" aria-label="ذهبي"><span style="background:#cf9f4e"></span></label>
   </fieldset>
 </section>
 <section class="post">
@@ -71,6 +71,7 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--navy);text-wrap:ba
     <a id="x" target="_blank" rel="noopener" href="https://x.com/intent/tweet">نشر في X</a>
     <a id="wa" target="_blank" rel="noopener" href="https://wa.me/">إرسال الصورة بواتساب</a>
   </div>
+  <p class="tip">إذا أردت مشاركة البطاقة في منصة X، انسخ البطاقة ثم ألصقها في المنشور.</p>
   <p id="msg" role="status"></p>
   <p class="more"><button id="cp">نسخ النص والوسم</button><button id="any" hidden>مشاركة عبر تطبيق آخر</button><button id="dl" hidden>حفظ الصورة</button></p>
 </section>
@@ -78,33 +79,37 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--navy);text-wrap:ba
 <script>
 {
 const $=i=>document.getElementById(i),F='"Readex Pro",Tahoma,sans-serif',TAG='#مسار_تمكين_القيادة_المدرسية';
-/* top, bottom, faint bands, gold line, label, text, soft, strip, strip title, strip tag */
-const LOOK=[['#12181d','#1c2740','#1a2029','#b8935a','#d9b67c','#ffffff','#d5d9e0','#fafaf8','#a27535','#4a5260'],['#fafaf8','#f3efe7','#f1ece2','#b8935a','#8a6427','#1a2130','#4d5462','#151b22','#d9b67c','#dfe2e8'],['#c7a36a','#b8935a','#bf9a60','#fff8ea','#33270f','#12181d','#2b2413','#12181d','#d9b67c','#dfe2e8']];
-const BAND=["M360 52Q720 48 1010 176L900 268Q640 150 322 142Z","M-20 196Q330 176 640 300L560 372Q300 282-20 296Z","M1110 142L1000 236L1110 324Z"].map(d=>new Path2D(d)),BACK=['M-20 420Q420 400 860 640L700 780Q380 600-20 590Z','M520 930Q640 640 900 470L1100 620V930Z'].map(d=>new Path2D(d));
-const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');
+/* ground, glow, faint bands, gold line, title gold, text, soft, shape tint */
+const LOOK=[['#14212d','#1b4a80','#101a26','#c8963a','#e3ad52','#ffffff','#d6dee6','#8fa3b5'],['#fafaf8','#e9dfca','#f1ebdf','#c8963a','#8a5f14','#14212d','#46525f','#c8963a'],['#d6a857','#b98a35','#cd9e4c','#fffaf0','#3a2806','#14212d','#33270f','#ffffff']];
+const BAND=['M1180 70Q1420 78 1650 196V318L1500 272Q1330 186 1130 176Z','M1060 300Q1270 296 1440 410L1340 510Q1210 424 1060 418Z','M1470 470L1650 336V604Z','M1370 560L1470 650Q1350 760 1290 892L1185 815Q1250 670 1370 560Z','M1650 640Q1460 770 1392 918H1520Q1560 850 1650 790Z'].map(d=>new Path2D(d)),
+  BACK=['M0 420Q520 400 1180 640L1000 800Q520 610 0 600Z','M900 1080Q1060 780 1330 600L1500 740Q1260 880 1180 1080Z','M620 0H1620V120Q1200 20 620 210Z'].map(d=>new Path2D(d));
+const c=document.createElement('canvas');c.width=1620;c.height=1080;const x=c.getContext('2d');
 const wrap=(t,m)=>{const o=[];let l='';for(const w of t.split(/\s+/)){const k=l?l+' '+w:w;if(x.measureText(k).width>m&&l){o.push(l);l=w}else l=k}o.push(l);return o};
 const v=i=>$(i).value.trim();
 let blob;
 const toBlob=()=>{const d=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return new Blob([u],{type:'image/png'})};
 const file=()=>new File([blob],'ryd1-03-card.png',{type:'image/png'});
 function paint(){
-  const p=LOOK[document.querySelector('[name=c]:checked').value],t=v('gain'),b=v('bye'),n=v('name'),o=v('role'),R=990;
-  const g=x.createLinearGradient(0,0,0,930);g.addColorStop(.35,p[0]);g.addColorStop(1,p[1]);x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,1080,1080);
-  x.fillStyle=p[2];x.globalAlpha=.75;BACK.forEach(d=>x.fill(d));x.globalAlpha=1;
-  x.lineWidth=8;x.lineJoin='miter';x.strokeStyle=p[3];
-  BAND.forEach((d,i)=>{const f=x.createLinearGradient(0,0,1080,320);f.addColorStop(0,p[3]+'08');f.addColorStop(1,p[3]+'40');x.fillStyle=f;x.fill(d);x.stroke(d)});
-  x.direction='rtl';x.textAlign='right';x.fillStyle=p[4];x.font='500 34px '+F;x.fillText('أبرز ما اكتسبته',R,418);
-  x.fillStyle=p[5];x.globalAlpha=t?1:.55;let z=58,L;do{x.font=`700 ${z}px ${F}`;L=wrap(t||'يُكتب هنا أبرز ما اكتسبته في المسار',900);z-=3}while(L.length*z*1.42>(b?215:250)&&z>26);
-  const lh=(z+3)*1.42;L.forEach((l,i)=>x.fillText(l,R,424+lh+i*lh));x.globalAlpha=1;
-  if(b){x.fillStyle=p[4];x.font='500 28px '+F;x.fillText('كلمتي لزملائي',R,704);let q=34;do{x.font=`400 ${q}px ${F}`;q-=2}while(x.measureText(b).width>900&&q>22);x.fillStyle=p[6];x.fillText(b,R,754)}
-  x.fillStyle=p[3];x.fillRect(90,790,900,3);
-  x.textAlign='left';x.fillStyle=p[5];x.font='700 34px '+F;x.fillText('المجموعة RYD1-03',90,846);x.fillStyle=p[6];x.font='400 28px '+F;x.fillText('الخرج',90,890);x.textAlign='right';
-  const fit=(t,w,z)=>{do{x.font=`${w} ${z}px ${F}`;z--}while(x.measureText(t).width>530&&z>18)};
-  if(n){x.fillStyle=p[5];fit(n,700,36);x.fillText(n,R,846)}
-  if(o){x.fillStyle=p[6];fit(o,400,28);x.fillText(o,R,n?890:846)}
-  x.fillStyle=p[7];x.fillRect(0,926,1080,154);x.textAlign='center';
-  x.fillStyle=p[8];x.font='700 43px '+F;x.fillText('مسار التطوير المهني لتمكين القيادة المدرسية',540,992);
-  x.fillStyle=p[9];x.font='500 28px '+F;x.fillText(TAG,540,1046);
+  const p=LOOK[document.querySelector('[name=c]:checked').value],t=v('gain'),b=v('bye'),n=v('name'),o=v('role'),R=1010,W=930;
+  x.globalAlpha=1;x.fillStyle=p[0];x.fillRect(0,0,1620,1080);
+  x.fillStyle=p[2];x.globalAlpha=.6;BACK.forEach(d=>x.fill(d));x.globalAlpha=1;
+  const g=x.createRadialGradient(1560,1060,0,1560,1060,620);g.addColorStop(0,p[1]);g.addColorStop(1,p[1]+'00');x.fillStyle=g;x.fillRect(0,0,1620,1080);
+  x.lineWidth=10;x.lineJoin='miter';x.strokeStyle=p[3];
+  const f=x.createLinearGradient(1050,60,1620,900);f.addColorStop(0,p[7]+'30');f.addColorStop(.5,p[7]+'5c');f.addColorStop(1,p[7]+'24');
+  BAND.forEach(d=>{x.fillStyle=f;x.fill(d);x.stroke(d)});
+  const fit=(t,w,z,m)=>{do{x.font=`${w} ${z}px ${F}`;z--}while(x.measureText(t).width>m&&z>18)};
+  x.direction='rtl';x.textAlign='right';
+  x.fillStyle=p[5];fit('اختتام مسار تمكين القيادة المدرسية',700,66,W);x.fillText('اختتام مسار تمكين القيادة المدرسية',R,150);
+  x.fillStyle=p[4];x.font='500 44px '+F;x.fillText('بحمد الله أنجزتُ البرامج الحضورية',R,232);
+  x.fillStyle=p[4];x.font='500 36px '+F;x.fillText('أبرز ما اكتسبته',R,348);
+  x.fillStyle=p[5];x.globalAlpha=t?1:.6;let z=62,L;do{x.font=`700 ${z}px ${F}`;L=wrap(t||'يُكتب هنا أبرز ما اكتسبته في المسار',W);z-=2}while(L.length*z*1.42>(b?250:340)&&z>30);
+  const lh=(z+2)*1.42;L.forEach((l,i)=>x.fillText(l,R,354+lh+i*lh));x.globalAlpha=1;
+  if(b){x.fillStyle=p[4];x.font='500 34px '+F;x.fillText('كلمتي لزملائي',R,702);x.fillStyle=p[6];fit(b,400,40,W);x.fillText(b,R,758)}
+  if(n){x.fillStyle=p[5];fit(n,700,42,W-390);x.fillText(n,R,862)}
+  if(o){x.fillStyle=p[6];fit(o,400,34,W-390);x.fillText(o,R,n?912:862)}
+  x.textAlign='left';x.fillStyle=p[5];x.font='700 40px '+F;x.fillText('المجموعة RYD1-03',80,862);x.fillStyle=p[6];x.font='400 34px '+F;x.fillText('الخرج',80,912);
+  x.fillStyle=p[3];x.fillRect(80,960,1540,3);
+  x.textAlign='right';x.fillStyle=p[4];x.font='500 36px '+F;x.fillText(TAG,R,1024);
   $('img').src=c.toDataURL('image/png');blob=toBlob();
   $('img').alt=t?'بطاقة: '+t:'بطاقة فارغة';
   const m=text();$('x').href='https://x.com/intent/tweet?text='+encodeURIComponent(m);$('wa').href=matchMedia('(pointer:coarse)').matches?'https://wa.me/?text='+encodeURIComponent(m):'https://web.whatsapp.com/';
