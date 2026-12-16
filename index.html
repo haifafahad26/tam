@@ -45,7 +45,6 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--navy);text-wrap:ba
 </head>
 <body>
 <header><svg viewBox="0 0 700 380" fill="none" stroke="#b8935a" stroke-width="9" aria-hidden="true"><path d="M360 52Q720 48 1010 176L900 268Q640 150 322 142Z"/><path d="M-20 196Q330 176 640 300L560 372Q300 282-20 296Z"/></svg><h1>إنجازك يستحق أن يُشارَك</h1>
-<p>مسار التطوير المهني لتمكين القيادة المدرسية<br>المجموعة <bdi>RYD1-03</bdi> · الخرج</p>
 <blockquote><p>شكرًا لعملكم طوال محطات المسار… نختتم الرحلة اليوم، ويبدأ الأثر في مدارسكم</p><footer>المدربة د. هيفاء الدوسري</footer></blockquote></header>
 <main>
 <section class="write">
@@ -69,11 +68,11 @@ h2{margin:0 0 10px;font-size:20px;line-height:1.5;color:var(--navy);text-wrap:ba
   <h2>انسخ البطاقة لمشاركة إنجازك مع الآخرين</h2>
   <button id="sh" class="go">نسخ البطاقة</button>
   <div class="acts">
-    <a id="x" target="_blank" rel="noopener" href="https://x.com/intent/post">نشر في X</a>
-    <a id="wa" target="_blank" rel="noopener" href="https://wa.me/">إرسال بواتساب</a>
+    <a id="x" target="_blank" rel="noopener" href="https://x.com/intent/tweet">نشر في X</a>
+    <a id="wa" target="_blank" rel="noopener" href="https://wa.me/">إرسال الصورة بواتساب</a>
   </div>
   <p id="msg" role="status"></p>
-  <p class="more"><button id="cp">نسخ النص والوسم</button><button id="dl" hidden>حفظ الصورة</button></p>
+  <p class="more"><button id="cp">نسخ النص والوسم</button><button id="any" hidden>مشاركة عبر تطبيق آخر</button><button id="dl" hidden>حفظ الصورة</button></p>
 </section>
 </main>
 <script>
@@ -108,7 +107,7 @@ function paint(){
   x.fillStyle=p[9];x.font='500 28px '+F;x.fillText(TAG,540,1046);
   $('img').src=c.toDataURL('image/png');blob=toBlob();
   $('img').alt=t?'بطاقة: '+t:'بطاقة فارغة';
-  const m=text();$('x').href='https://x.com/intent/post?text='+encodeURIComponent(m);$('wa').href='https://wa.me/?text='+encodeURIComponent(m);
+  const m=text();$('x').href='https://x.com/intent/tweet?text='+encodeURIComponent(m);$('wa').href=matchMedia('(pointer:coarse)').matches?'https://wa.me/?text='+encodeURIComponent(m):'https://web.whatsapp.com/';
 }
 const text=()=>['أبرز ما اكتسبته في مسار التطوير المهني لتمكين القيادة المدرسية: '+(v('gain')||'…'),v('bye')&&'كلمتي لزملائي: '+v('bye'),'المجموعة RYD1-03 - الخرج',TAG].filter(Boolean).join('\n');
 let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{paint();try{localStorage.setItem('my-star',JSON.stringify([v('gain'),v('bye'),v('name'),v('role')]))}catch{}},250)};
@@ -125,7 +124,7 @@ const FAIL='لم يسمح المتصفح بنسخ الصورة. اضغط مطو�
 async function sheet(a){
   if(!direct)return false;
   try{navigator.clipboard.writeText(text()).catch(()=>{})}catch{}
-  try{await navigator.share({files:[file()],text:text()});say('');return true}
+  try{await navigator.share({files:[file()]});say('شُوركت البطاقة صورةً. النص والوسم منسوخان إن أردت إضافتهما.');return true}
   catch(err){if(err.name!=='AbortError')return false;
     if(a){say('إن لم تجد التطبيق في القائمة، فاحفظ البطاقة بالضغط المطوّل عليها، ثم ');const l=document.createElement('a');l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent='افتح المنشور في المتصفح';l.style.color='inherit';$('msg').append(l)}
     return true}
@@ -133,8 +132,16 @@ async function sheet(a){
 const fresh=()=>{clearTimeout(tm);paint()};
 $('sh').onclick=async e=>{if(need(e))return;fresh();
   try{await copyImage();say('نُسخت البطاقة. افتح أي تطبيق وألصقها في المنشور أو المحادثة.')}catch{say(FAIL)}};
+/* on phones the X link is followed as a real tap in the same tab, which is what lets the app take it over */
+const phone=window.top===window&&matchMedia('(pointer:coarse)').matches;
+if(phone)$('x').removeAttribute('target');
+if(direct){$('any').hidden=false;$('any').onclick=async e=>{if(need(e))return;fresh();if(!await sheet())say(FAIL)}}
+function toX(){
+  let c;try{c=copyImage()}catch(x){c=Promise.reject(x)}
+  const tail=()=>{const l=document.createElement('a');l.href='twitter://post?message='+encodeURIComponent(text());l.textContent='افتح تطبيق X من هنا';l.style.color='inherit';$('msg').append(' إن لم يُفتح التطبيق، ',l,'.')};
+  c.then(()=>{say('نُسخت البطاقة. اضغط مطولًا داخل المنشور واختر «لصق».');tail()},()=>{say('احفظ البطاقة بالضغط المطوّل عليها، ثم أرفقها بالمنشور.');tail()})}
 for(const i of['x','wa'])$(i).onclick=async e=>{
-  if(need(e))return;fresh();const a=$(i),DONE='نُسخت البطاقة. ألصقها في المنشور بالضغط المطوّل ثم «لصق»، أو Ctrl+V في الحاسب.';
+  if(need(e))return;if(phone&&i==='x'){if(tm){clearTimeout(tm);paint()}toX();return}fresh();const a=$(i),DONE='نُسخت البطاقة. ألصقها في المنشور بالضغط المطوّل ثم «لصق»، أو Ctrl+V في الحاسب.';
   if(window.top!==window){let c;try{c=copyImage()}catch(x){c=Promise.reject(x)}c.then(()=>say(DONE),()=>say(FAIL));return}
   e.preventDefault();if(await sheet(a))return;
   try{await copyImage();say(DONE)}catch{say(FAIL);return openPost(a)}
