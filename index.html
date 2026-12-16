@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بطاقة ختام المسار</title>
+<meta name="claude:search" content="صفحة جوال يكتب فيها المتدرب أبرز ما اكتسبه في مسار تمكين القيادة المدرسية وكلمة ختامية واسمه وصفته، فتتحول إلى بطاقة رسمية داكنة بأشرطة منحنية محددة بالذهبي يحفظها وينشرها في التواصل الاجتماعي. بديل لوحة الوداع الجدارية، shareable farewell card maker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#12181d;--teal:#b08a4f;--ink:#1a2130;--soft:#545b66;--line:#cfc7b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{position:relative;overflow:hidden;background:linear-gradient(#12181d,#1c2740);color:#fff;border-bottom:5px solid var(--teal);padding:20px max(16px,calc(50vw - 504px))}
+h1{margin:0;font-size:32px;line-height:1.25}
+header p{margin:4px 0 0;color:#dcbc85}
+header>*{position:relative}header svg{position:absolute;inset:0 auto 0 0;height:100%;width:auto;opacity:.5}
+main{max-width:1040px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px 40px}
+.hint{margin:6px 0 0;color:var(--soft)}
+#img{display:block;width:100%;aspect-ratio:1;border:1px solid var(--line);-webkit-touch-callout:default}
+label,legend{display:block;margin:0 0 4px;font-weight:500;padding:0}
+textarea,input[type=text]{width:100%;font-size:16px;border:1px solid #8b8578;border-radius:6px;background:#fff;padding:11px 12px;margin-bottom:14px}
+::placeholder{color:#66788a;opacity:1}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 12px}
+.sw{display:flex;gap:10px}
+.sw label{flex:1;margin:0;cursor:pointer}.sw input{position:absolute;opacity:0}
+.sw span{display:grid;place-items:center;min-height:48px;border-radius:6px;border:1px solid var(--line);font-size:15px}
+.sw input:checked+span{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--teal)}.sw input:focus-visible+span{outline:3px solid var(--navy);outline-offset:5px}
+h2{margin:0;font-size:20px;color:var(--navy)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts>*{min-height:48px;display:grid;place-items:center;text-align:center;border-radius:6px;border:1px solid var(--navy);background:#fff;color:var(--navy);text-decoration:none;cursor:pointer;padding:8px}
+.acts .go{background:var(--navy);color:#fff;font-weight:700}
+.wide{grid-column:1/-1}[hidden]{display:none!important}
+#msg{min-height:26px;margin:8px 0 0;color:#7d5a22;font-weight:500}
+@media(max-width:759px){header svg{display:none}}
+@media(min-width:760px){main{grid-template-columns:1fr 1fr;align-items:start;padding-top:32px}h1{font-size:40px}.pic{position:sticky;top:20px}}
+</style>
+</head>
+<body>
+<header><svg viewBox="0 0 700 380" fill="none" stroke="#b8935a" stroke-width="9" aria-hidden="true"><path d="M360 52Q720 48 1010 176L900 268Q640 150 322 142Z"/><path d="M-20 196Q330 176 640 300L560 372Q300 282-20 296Z"/></svg><h1>بطاقة ختام المسار</h1><p>مسار التطوير المهني لتمكين القيادة المدرسية</p><p>المجموعة <bdi>RYD1-03</bdi> · الخرج</p></header>
+<main>
+<section class="pic"><img id="img" alt="بطاقتك"><p class="hint">يمكن أيضًا الضغط مطولًا على الصورة لحفظها أو مشاركتها.</p></section>
+<section>
+  <label for="gain">أبرز ما اكتسبته في المسار</label>
+  <textarea id="gain" maxlength="140" placeholder="مثال: أن أسأل قبل أن أحكم"></textarea>
+  <label for="bye">كلمة ختامية للزملاء (اختياري)</label>
+  <input type="text" id="bye" maxlength="70" placeholder="مثال: سعدت بالتعلم معكم، ونلتقي على خير">
+  <div class="two"><div><label for="name">الاسم (اختياري)</label>
+  <input type="text" id="name" maxlength="40" autocomplete="name"></div>
+  <div><label for="role">الصفة (اختياري)</label>
+  <input type="text" id="role" maxlength="45" placeholder="مثال: قائد مدرسة"></div></div>
+  <fieldset><legend>لون البطاقة</legend><div class="sw">
+    <label><input type="radio" name="c" value="0" checked><span style="background:linear-gradient(#12181d,#1c2740);color:#fff">داكن</span></label>
+    <label><input type="radio" name="c" value="1"><span style="background:#fafaf8">فاتح</span></label>
+    <label><input type="radio" name="c" value="2"><span style="background:#b8935a;color:#12181d">ذهبي</span></label>
+  </div></fieldset>
+  <h2>نشر البطاقة صورةً</h2>
+  <p class="hint" id="how">انسخ الصورة، ثم افتح التطبيق وألصقها في المنشور. إن لم يظهر النص في المنشور، فارجع واضغط «نسخ النص».</p>
+  <div class="acts">
+    <button id="sh" class="go wide">نسخ صورة البطاقة</button>
+    <a id="x" target="_blank" rel="noopener" href="https://x.com/intent/post">نشر في X</a>
+    <a id="li" target="_blank" rel="noopener" href="https://www.linkedin.com/feed/?shareActive=true">نشر في لينكدإن</a>
+    <a id="wa" target="_blank" rel="noopener" href="https://wa.me/">إرسال بواتساب</a>
+    <button id="cp">نسخ النص</button>
+    <button id="dl" class="wide" hidden>حفظ الصورة</button>
+  </div>
+  <p id="msg" role="status"></p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),F='"Readex Pro",Tahoma,sans-serif',TAG='#مسار_تمكين_القيادة_المدرسية';
+/* top, bottom, faint bands, gold line, label, text, soft, strip, strip title, strip tag */
+const LOOK=[['#12181d','#1c2740','#1a2029','#b8935a','#d9b67c','#ffffff','#d5d9e0','#fafaf8','#a27535','#4a5260'],['#fafaf8','#f3efe7','#f1ece2','#b8935a','#8a6427','#1a2130','#4d5462','#151b22','#d9b67c','#dfe2e8'],['#c7a36a','#b8935a','#bf9a60','#fff8ea','#33270f','#12181d','#2b2413','#12181d','#d9b67c','#dfe2e8']];
+const BAND=["M360 52Q720 48 1010 176L900 268Q640 150 322 142Z","M-20 196Q330 176 640 300L560 372Q300 282-20 296Z","M1110 142L1000 236L1110 324Z"].map(d=>new Path2D(d)),BACK=['M-20 420Q420 400 860 640L700 780Q380 600-20 590Z','M520 930Q640 640 900 470L1100 620V930Z'].map(d=>new Path2D(d));
+const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');
+const wrap=(t,m)=>{const o=[];let l='';for(const w of t.split(/\s+/)){const k=l?l+' '+w:w;if(x.measureText(k).width>m&&l){o.push(l);l=w}else l=k}o.push(l);return o};
+const v=i=>$(i).value.trim();
+let blob;
+const toBlob=()=>{const d=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i);return new Blob([u],{type:'image/png'})};
+const file=()=>new File([blob],'ryd1-03-card.png',{type:'image/png'});
+function paint(){
+  const p=LOOK[document.querySelector('[name=c]:checked').value],t=v('gain'),b=v('bye'),n=v('name'),o=v('role'),R=990;
+  const g=x.createLinearGradient(0,0,0,930);g.addColorStop(.35,p[0]);g.addColorStop(1,p[1]);x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.fillStyle=p[2];x.globalAlpha=.75;BACK.forEach(d=>x.fill(d));x.globalAlpha=1;
+  x.lineWidth=8;x.lineJoin='miter';x.strokeStyle=p[3];
+  BAND.forEach((d,i)=>{const f=x.createLinearGradient(0,0,1080,320);f.addColorStop(0,p[3]+'08');f.addColorStop(1,p[3]+'40');x.fillStyle=f;x.fill(d);x.stroke(d)});
+  x.direction='rtl';x.textAlign='right';x.fillStyle=p[4];x.font='500 34px '+F;x.fillText('أبرز ما اكتسبته',R,418);
+  x.fillStyle=p[5];x.globalAlpha=t?1:.55;let z=58,L;do{x.font=`700 ${z}px ${F}`;L=wrap(t||'يُكتب هنا أبرز ما اكتسبته في المسار',900);z-=3}while(L.length*z*1.42>250&&z>28);
+  const lh=(z+3)*1.42;L.forEach((l,i)=>x.fillText(l,R,424+lh+i*lh));x.globalAlpha=1;
+  if(b){let q=34;do{x.font=`400 ${q}px ${F}`;q-=2}while(x.measureText(b).width>900&&q>22);x.fillStyle=p[6];x.fillText(b,R,756)}
+  x.fillStyle=p[3];x.fillRect(90,790,900,3);
+  x.textAlign='left';x.fillStyle=p[5];x.font='700 34px '+F;x.fillText('المجموعة RYD1-03',90,846);x.fillStyle=p[6];x.font='400 28px '+F;x.fillText('الخرج',90,890);x.textAlign='right';
+  const fit=(t,w,z)=>{do{x.font=`${w} ${z}px ${F}`;z--}while(x.measureText(t).width>530&&z>18)};
+  if(n){x.fillStyle=p[5];fit(n,700,36);x.fillText(n,R,846)}
+  if(o){x.fillStyle=p[6];fit(o,400,28);x.fillText(o,R,n?890:846)}
+  x.fillStyle=p[7];x.fillRect(0,926,1080,154);x.textAlign='center';
+  x.fillStyle=p[8];x.font='700 43px '+F;x.fillText('مسار التطوير المهني لتمكين القيادة المدرسية',540,992);
+  x.fillStyle=p[9];x.font='500 28px '+F;x.fillText(TAG,540,1046);
+  $('img').src=c.toDataURL('image/png');blob=toBlob();
+  $('img').alt=t?'بطاقة: '+t:'بطاقة فارغة';
+  const m=text();$('x').href='https://x.com/intent/post?text='+encodeURIComponent(m);$('wa').href='https://wa.me/?text='+encodeURIComponent(m);$('li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(m);
+}
+const text=()=>['أبرز ما اكتسبته في مسار التطوير المهني لتمكين القيادة المدرسية: '+(v('gain')||'…'),v('bye'),'المجموعة RYD1-03 - الخرج',TAG].filter(Boolean).join('\n');
+let tm;const later=()=>{copied=false;clearTimeout(tm);tm=setTimeout(()=>{paint();try{localStorage.setItem('my-star',JSON.stringify([v('gain'),v('bye'),v('name'),v('role')]))}catch{}},250)};
+try{const d=JSON.parse(localStorage.getItem('my-star'));if(d)['gain','bye','name','role'].forEach((k,i)=>$(k).value=d[i]||'')}catch{}
+document.querySelectorAll('textarea,input').forEach(e=>e.addEventListener('input',later));
+const need=e=>{if(v('gain'))return false;e.preventDefault();$('msg').textContent='اكتب أبرز ما اكتسبته أولًا.';$('gain').focus();return true};
+/* the phone's own share sheet works only when the page is not inside a frame */
+let direct=false;try{direct=window.top===window&&!!navigator.canShare?.({files:[file0()]})}catch{}
+function file0(){return new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})}
+if(direct){$('sh').textContent='مشاركة صورة البطاقة';$('how').textContent='تُفتح قائمة التطبيقات في جوالك، فاختر التطبيق الذي تنشر فيه الصورة.'}
+let copied=false;
+$('sh').onclick=async e=>{if(need(e))return;clearTimeout(tm);paint();
+  if(direct){try{await navigator.share({files:[file()],text:text()});return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);copied=true;$('msg').textContent='نُسخت الصورة. اختر التطبيق، ثم ألصقها في المنشور.'}
+  catch{$('msg').textContent='لم يسمح المتصفح بنسخ الصورة. اضغط مطولًا على البطاقة في الأعلى، ثم احفظها أو شاركها.'}};
+for(const i of['x','li','wa'])$(i).onclick=e=>{if(need(e))return;if(!copied)$('msg').textContent='لم تُنسخ الصورة بعد. انسخها أولًا لتلصقها في المنشور.'};
+$('cp').onclick=async e=>{if(need(e))return;try{await navigator.clipboard.writeText(text());copied=false;$('msg').textContent='نُسخ النص. افتح التطبيق، وأرفق الصورة، ثم ألصق النص.'}catch{$('msg').textContent='لم يسمح المتصفح بالنسخ.'}};
+(async()=>{try{const d=await window.claude?.use('downloads');if(!d)return;$('dl').hidden=false;$('dl').onclick=e=>{if(need(e))return;paint();c.toBlob(async b=>{try{await d.save({filename:'بطاقة ختام المسار.png',data:b});$('msg').textContent='حُفظت البطاقة.'}catch{$('msg').textContent='لم تُحفظ. اضغط مطولًا على الصورة لحفظها.'}})}}catch{}})();
+paint();
+(async()=>{try{await Promise.all([400,500,700].map(w=>document.fonts.load(w+' 40px "Readex Pro"','سماء')));paint()}catch{}})();
+}
+</script>
+</body>
+</html>
